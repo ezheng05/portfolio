@@ -4706,7 +4706,7 @@
                     <p>I LOVE new experiences and learning anything new. Everything from metalworking to skydiving, horseback riding to music production, boxing to meditation - I enjoy it all. Next on my list is bungee jumping.</p>
                     <p>In the last 6 months, I’ve visited 18 different workout studios in Boston. I also snowboard and play tennis and basketball (and am teaching my friends!)</p>
                     <p>I’ve traveled to 30+ countries so far - my goal is 100.</p>
-                    <p>You should talk to me about...<br>Music, food, books (fiction, self-help, business, psychology, mystery), your favorite movies/TV shows, health/nutrition, love, technology, startups, AI, and design.</p>
+                    <p>You should talk to me about...<br>Music, food, books (fiction, self-help, business, psychology, mystery), your favorite movies/TV shows, health/nutrition, philosophy of love, technology, startups, AI, and design.</p>
                     <p>Fun fact: I’m ranked #3 on <a href="https://beliapp.com/" target="_blank" rel="noopener">Beli</a> at Boston University 😮<br>To quantify this magnificent accomplishment, that’s 1500+ restaurants rated!<br>P.S. If you don’t know what Beli is, download the app and find out ;)</p>
                 </div>
                 <div class="carousel" role="region" aria-label="Hobbies gallery">
@@ -6404,7 +6404,7 @@
                 <a href="#research" class="project-back" data-page="research">← Back to research</a>
                 <h1 class="serif">Agent Failure in Multi-Robot Reinforcement Learning</h1>
                 <p class="project-meta">Boston University · Sep 2026 to present</p>
-                <p class="project-description">When one robot in a team freezes mid-task, do the others cope? I’m testing whether the way a team is trained, with a shared “coach” or with each robot learning alone, makes it more fragile to losing a teammate.</p>
+                <p class="project-description">When one robot in a team freezes mid-task, do the others cope? I’m finding out how learned robot teams fail when they lose a teammate, and whether training with failures teaches them to recover.</p>
 
                 <div class="hp-widget">
                     <div class="ml-sim">
@@ -6432,38 +6432,38 @@
                     <p class="hp-note">An illustration of the two failure modes I test, not experimental data.</p>
                 </div>
 
-                <p class="project-description"><b>Context:</b> Most multi-agent reinforcement learning (MARL) assumes the team never changes, but real robots break, lose power, or drop off the network. I compare two standard training methods that differ in one thing. In MAPPO, a shared critic (a “coach” that scores actions) sees the whole team during training. In IPPO, each robot learns alone. Once deployed, both act only on their own sensors. My hypothesis is that the shared coach makes robots lean on each other, so MAPPO teams cope worse when one fails. I’m advised by Prof. Brian Kulis and aiming for a workshop paper by spring 2027.</p>
-                <p class="project-description"><b>Skills:</b> Python, PyTorch, multi-agent RL (MAPPO, IPPO, PPO), BenchMARL, TorchRL, VMAS, Weights &amp; Biases, GPU cluster jobs (BU SCC), experimental design, statistics (Welch’s t-test, Fisher’s method).</p>
-                <p class="project-description"><b>Impact:</b> Trained 60+ policies and found that the answer depends on the task. When each robot has its own goal, a frozen teammate cuts success by up to 7 points, and MAPPO adapts about 35% worse than IPPO, replicated with 3 and 6 robots (combined p ≈ 0.012). When robots share a map to cover, a failure costs both methods about a quarter of the team’s output and they don’t differ. MAPPO is the default for robot teams, so this shows when its extra fragility matters.</p>
+                <p class="project-description"><b>Context:</b> Most multi-agent reinforcement learning (MARL) assumes the team never changes, but real robots break, lose power, or drop off the network. I compare two standard training methods that differ in one thing. In MAPPO, a shared critic (a “coach” that scores actions) sees the whole team during training. In IPPO, each robot learns alone. Once deployed, both act only on their own sensors. I started from the hypothesis that the shared coach makes teams more fragile, then moved to why survivors fail and whether training with failures fixes it. I’m advised by Prof. Brian Kulis, and my teammate Melinda Tran and I are extending the work as our EC518 Robot Learning final project.</p>
+                <p class="project-description"><b>Skills:</b> Python, PyTorch, multi-agent RL (MAPPO, IPPO, PPO), recurrent policies (GRU), BenchMARL, TorchRL, VMAS (custom tasks and patches), Weights &amp; Biases, GPU cluster jobs (BU SCC), experimental design, statistics (Welch’s t-test, 95% confidence intervals).</p>
+                <p class="project-description"><b>Impact:</b> Pinned down why learned robot teams fail when a teammate freezes, and showed a fix works where the problem allows it. In navigation, survivors near a frozen robot react within a step or two, but then deadlock against it (66 to 75% of failures), and the cost grows linearly with each robot lost. In Takeover, a task we built where a failure leaves a goal orphaned, failure-aware training raised recovery of that goal from under 6% to 88 to 94%.</p>
                 <p class="project-description"><b>Details:</b>
                 <ul>
-                    <li>Set up every comparison to isolate one cause: the methods differ only in the critic, every robot takes a turn failing on the same starting layouts, and results are checked against a team trained one robot smaller and a hand-coded controller.</li>
-                    <li>Measured success from robot positions instead of reward, after noticing the simulator’s finishing bonus requires every robot to arrive, which would punish every failure.</li>
-                    <li>Locked the statistical test after the 3 robot results, so the 6 robot run counted as a true replication.</li>
-                    <li>In the shared task, raw numbers made the methods look different, but MAPPO’s team started weaker (68.9 vs. 80.5). Comparing each run to its own no-failure score made the difference disappear.</li>
-                    <li>Got a third task to train after it barely beat random, by adding reward shaping and random start points to the simulator.</li>
-                    <li>Built the GPU training pipeline on BU’s cluster from scratch, and presented the project in a 40 minute talk to the research group.</li>
+                    <li>Made every comparison isolate one cause: the methods differ only in the critic, and each failure episode has a twin with the same layout that is identical until the failure.</li>
+                    <li>Separated failures that were impossible to avoid from real ones: about 70% of the raw drop was goals the frozen robot was sitting on, so I score only goals still reachable, against a hand-coded controller that reaches almost all of them.</li>
+                    <li>Tested why failure training barely helped in navigation. Memory (a GRU, or the previous step’s lidar) didn’t help, but a hand-coded rule that takes over when a robot is stuck brought drops down to the hand-coded controller’s level, at the cost of more collisions. The missing skill is the detour, not noticing the failure.</li>
+                    <li>Built Takeover because navigation can’t show survivors covering lost work: recovery is measured directly, and a signal saying who failed only helps if robots also see failures in training.</li>
+                    <li>Traced MAPPO’s training collapse at 3M frames: in every seed its critic loss spiked 63 to 94 iterations before the collapse, while no IPPO seed collapsed.</li>
+                    <li>Built the GPU training and testing pipeline on BU’s cluster, and presented the project in a 40 minute talk to the research group.</li>
                 </ul>
 
-                <h2 class="project-gallery-title">Same failure, two tasks</h2>
-                <p class="project-description">Navigation tests whether survivors get thrown off. Sampling, where robots collect value by covering a map, tests whether they make up a lost teammate’s share.</p>
+                <h2 class="project-gallery-title">Two kinds of failure</h2>
+                <p class="project-description">In navigation, a frozen robot becomes an obstacle. In Takeover, it leaves a goal no one is assigned to.</p>
                 <table class="ce-table ml-table">
                     <thead>
-                        <tr><th></th><th>Navigation</th><th>Sampling</th></tr>
+                        <tr><th></th><th>Navigation</th><th>Takeover</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td>Cost of a frozen robot</td><td>Up to 7 points of success</td><td>About 25% of team output</td></tr>
-                        <tr><td>vs. a team trained one robot smaller</td><td>Still a gap on reachable goals</td><td>Matches it</td></tr>
-                        <tr><td>MAPPO vs. IPPO</td><td>MAPPO about 35% worse (p ≈ 0.012)</td><td>No difference (p ≥ 0.32)</td></tr>
+                        <tr><td>How normally trained teams fail</td><td>Survivors deadlock against the frozen robot</td><td>Nobody picks up the orphaned goal (0 to 6% recovered)</td></tr>
+                        <tr><td>With failure-aware training</td><td>Small gain for IPPO only</td><td>Up to 91%, or 88 to 94% when told who failed</td></tr>
+                        <tr><td>MAPPO vs. IPPO</td><td>Depends on the success threshold</td><td>MAPPO better (91% vs. 45% at 3M frames)</td></tr>
                     </tbody>
                 </table>
-                <p class="hp-note" style="margin-bottom: 1.75rem">Simulation, 5 seeds per method. Navigation with teams of 3 and 6, Sampling with 3.</p>
-                <p class="project-description">So MAPPO’s extra fragility shows up where a frozen teammate gets in the others’ way, not where survivors just keep doing their own job. Matching the smaller team is an outcome, though, not proof that survivors reacted to the failure. That’s the next thing I’m testing.</p>
+                <p class="hp-note" style="margin-bottom: 1.75rem">Simulation, 5 seeds per method. Navigation with teams of 3 to 6, Takeover with 3.</p>
+                <p class="project-description">MAPPO’s edge in Takeover shrinks from 46 to 5 points once IPPO robots are also told who failed, which fits the idea that MAPPO’s critic was supplying that information.</p>
 
-                <h2 class="project-gallery-title">Is it the robot or the geometry?</h2>
-                <p class="project-description">When a robot froze, survivors reached their goals up to 7 points less often. Before calling it an adaptation failure, I asked whether the task had become impossible: a robot frozen on top of someone’s goal blocks it for any controller. I added a check for that, plus a hand-coded controller as a reference. Two-thirds of the drop was blocked goals. The other third was real: the hand-coded controller reached nearly every reachable goal, and the learned robots didn’t. That remainder is the actual finding, and it’s where MAPPO and IPPO differ.</p>
+                <h2 class="project-gallery-title">The headline that depended on a threshold</h2>
+                <p class="project-description">My first strong result was that MAPPO adapts about a third worse than IPPO, replicated with 3 and 6 robots. Then I sorted how survivors failed. MAPPO had about 3x more robots parked just short of their goal, most within 0.05 of its edge, which the simulator counts as a miss. Allowing 0.05 of tolerance erased the gap on normally trained 6 robot teams, and with 2 failures it reversed. So I stopped claiming MAPPO is more fragile in navigation. The jam that both methods share holds up at either threshold, and that became the problem to solve.</p>
 
-                <p class="project-description"><b>Next:</b> Finish a third task, and compare survivors’ paths with the identical no-failure episode to see whether they actually react. Then train with random failures and a signal for which teammates are still active, aimed at closing the navigation gap, and eventually test on the lab’s physical LIMO robots.</p>
+                <p class="project-description"><b>Next:</b> Following Prof. Kulis’s suggestion, I’m training with robots frozen on other robots’ paths in most episodes, so the detour comes up often, and testing whether memory matters once it does. Takeover gets harder in steps: 5 robots (training now), then collisions, then more goals than robots. I’m also making videos of episodes in simulation, with physical robots as the longer term goal.</p>
             </div>
         </section>
 
