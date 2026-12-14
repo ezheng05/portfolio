@@ -618,19 +618,49 @@
         /* About Page */
         .about-tagline {
             max-width: 1400px;
-            margin: 2rem auto 0;
-            font-size: clamp(1.4rem, 2.5vw, 2rem);
-            font-weight: 400;
-            line-height: 1.35;
+            margin: 2.5rem auto 0;
+            text-align: center;
+            font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+            font-weight: 600;
+            line-height: 1.3;
             color: var(--text-primary);
         }
 
-        .about-tagline span {
+        .about-tagline .tl-b {
             color: var(--accent);
+            white-space: nowrap;
+        }
+
+        /* typing reveal: every letter keeps its space, so the centered line never shifts */
+        .about-tagline.is-typing .tl-ch {
+            visibility: hidden;
+        }
+
+        .about-tagline.is-typing .tl-ch.on {
+            visibility: visible;
+        }
+
+        .tl-caret {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            margin-left: 2px;
+            vertical-align: -0.12em;
+            background: var(--accent);
+            animation: tl-blink 1s steps(1) infinite;
+            transition: opacity 0.6s ease;
+        }
+
+        .tl-caret.is-done {
+            opacity: 0;
+        }
+
+        @keyframes tl-blink {
+            50% { background: transparent; }
         }
 
         .about-tagline + .about-grid {
-            margin-top: 2.5rem;
+            margin-top: 3.5rem;
         }
 
         .about-grid {
@@ -4705,7 +4735,7 @@
 
         <!-- About Page -->
         <section id="about" class="page">
-            <h1 class="about-tagline serif">i figure out what people actually need, <span>then build it.</span></h1>
+            <h1 class="about-tagline serif" aria-label="i figure out what people actually need, then build it."><span class="tl-a" aria-hidden="true">i figure out what people actually need, </span><span class="tl-b" aria-hidden="true">then build it.</span></h1>
             <div class="about-grid">
                 <div class="about-image" aria-hidden="true"><img src="about/about-photo.webp" alt="" loading="lazy" decoding="async"></div>
                 <div class="about-content">
@@ -7681,6 +7711,52 @@
             box.addEventListener('click', (e) => {
                 if (e.target === box) box.close();
             });
+        })();
+
+        // About headline: types itself out the first time the About page opens
+        (function() {
+            const h = document.querySelector('.about-tagline');
+            const page = document.getElementById('about');
+            if (!h || !page) return;
+            const chars = [];
+            h.querySelectorAll('.tl-a, .tl-b').forEach(part => {
+                const text = part.textContent;
+                part.textContent = '';
+                for (const c of text) {
+                    const span = document.createElement('span');
+                    span.className = 'tl-ch';
+                    span.textContent = c;
+                    part.appendChild(span);
+                    chars.push(span);
+                }
+            });
+            let played = false;
+            function play() {
+                if (played) return;
+                played = true;
+                if (reducedMotion.matches) return;
+                h.classList.add('is-typing');
+                const caret = document.createElement('span');
+                caret.className = 'tl-caret';
+                caret.setAttribute('aria-hidden', 'true');
+                let i = 0;
+                function step() {
+                    const ch = chars[i];
+                    ch.classList.add('on');
+                    ch.after(caret);
+                    i += 1;
+                    if (i === chars.length) {
+                        setTimeout(() => caret.classList.add('is-done'), 1400);
+                        setTimeout(() => { caret.remove(); h.classList.remove('is-typing'); }, 2100);
+                        return;
+                    }
+                    setTimeout(step, ch.textContent === ',' ? 420 : 42);
+                }
+                setTimeout(step, 250);
+            }
+            if (page.classList.contains('active')) play();
+            new MutationObserver(() => { if (page.classList.contains('active')) play(); })
+                .observe(page, { attributes: true, attributeFilter: ['class'] });
         })();
 
         // Capital One, ReCo and Lovable pages: section links and image lightbox
