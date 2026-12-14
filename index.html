@@ -973,6 +973,20 @@
             line-height: 1.75;
         }
 
+        /* small inline icons in the not-working section */
+        .ico {
+            display: inline-block;
+            font-size: 1.05em;
+            line-height: 1;
+            margin: 0 0.05em;
+            vertical-align: -0.08em;
+            transition: transform 0.2s ease;
+        }
+
+        .about-content p:hover .ico {
+            transform: rotate(-8deg) scale(1.1);
+        }
+
         /* bottom of About: open rows (label left, content right) instead of boxed cards */
         .about-more {
             max-width: 1400px;
@@ -4811,12 +4825,12 @@
             <div class="about-grid">
                 <div class="about-content">
                     <h2 class="serif">if i&rsquo;m not working, i&rsquo;m...</h2>
-                    <p>Probably trying a new restaurant, playing drums, hanging out with friends, snowboarding, or on a gloriously epic adventure!</p>
-                    <p><em>full time thinker, part time foodie, professional hobbyist.</em><br><strong>hobbied:</strong> metalworking, skydiving, horseback riding, music production, boxing.<br><strong>hobbying:</strong> acting (find me on two film sets + talk to me about my theory of why preparing for a role feels like the design process).<br><strong>to hobby:</strong> bungee jumping.</p>
-                    <p><strong>Currently pondering</strong> the paradox of hedonism, the hedgehog’s dilemma, the philosophy of love, <a href="https://www.goodreads.com/en/book/show/18693884-how-not-to-be-wrong" target="_blank" rel="noopener">more pie than plate</a>, and what <a href="https://www.paulgraham.com/taste.html" target="_blank" rel="noopener">good taste</a> really is.</p>
-                    <p><strong>Ask me</strong> why I changed my mind about motivation and discipline (overrated), why meditation is for everyone even if and especially if you’re opposed, or why Harry Potter’s success can be (at least in part) attributed to how it permeates the human emotional hyperplane.</p>
-                    <p><strong>Dealbreakers?</strong> Don’t hate me if I cannot watch anything in the background. I need to see every scene, hear every line, and sometimes reenact the dialogue.</p>
-                    <p><strong>Fun fact:</strong> I’m ranked #3 on <a href="https://beliapp.com/" target="_blank" rel="noopener">Beli</a> at Boston University 😮</p>
+                    <p>Probably trying a new restaurant <span class="ico" aria-hidden="true">🍜</span>, playing drums <span class="ico" aria-hidden="true">🥁</span>, hanging out with friends, snowboarding <span class="ico" aria-hidden="true">🏂</span>, or on a gloriously epic adventure!</p>
+                    <p><em>full time thinker, part time foodie, professional hobbyist.</em><br><strong>hobbied:</strong> metalworking, skydiving <span class="ico" aria-hidden="true">🪂</span>, horseback riding, music production, boxing.<br><strong>hobbying:</strong> acting <span class="ico" aria-hidden="true">🎬</span> (find me on two film sets + talk to me about my theory of why preparing for a role feels like the design process).<br><strong>to hobby:</strong> bungee jumping <span class="ico" aria-hidden="true">🫣</span>.</p>
+                    <p><strong>Currently pondering</strong> the paradox of hedonism, the hedgehog’s dilemma <span class="ico" aria-hidden="true">🦔</span>, the philosophy of love, <a href="https://www.goodreads.com/en/book/show/18693884-how-not-to-be-wrong" target="_blank" rel="noopener">more pie than plate</a> <span class="ico" aria-hidden="true">🥧</span>, and what <a href="https://www.paulgraham.com/taste.html" target="_blank" rel="noopener">good taste</a> really is.</p>
+                    <p><strong>Ask me</strong> why I changed my mind about motivation and discipline (overrated), why meditation <span class="ico" aria-hidden="true">🧘</span> is for everyone even if and especially if you’re opposed, or why Harry Potter’s <span class="ico" aria-hidden="true">⚡</span> success can be (at least in part) attributed to how it permeates the human emotional hyperplane.</p>
+                    <p><strong>Dealbreakers?</strong> Don’t hate me if I cannot watch anything in the background <span class="ico" aria-hidden="true">📺</span>. I need to see every scene, hear every line, and sometimes reenact the dialogue.</p>
+                    <p><strong>Fun fact:</strong> I’m ranked #3 on <a href="https://beliapp.com/" target="_blank" rel="noopener">Beli</a> at Boston University <span class="ico" aria-hidden="true">😮</span></p>
                 </div>
                 <div class="carousel" role="region" aria-label="Hobbies gallery">
                     <div class="carousel-stage">
