@@ -682,11 +682,16 @@
 
         .about-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6rem;
+            grid-template-columns: 2fr 3fr;
+            gap: 4.5rem;
             max-width: 1400px;
             margin: 4rem auto;
             align-items: center;
+        }
+
+        /* text gets the wider column; the photo side is narrower */
+        .about-grid.about-grid--flip {
+            grid-template-columns: 3fr 2fr;
         }
 
         .about-image {
@@ -1004,6 +1009,11 @@
 
         .ico-img:nth-of-type(even) {
             transform: rotate(5deg);
+        }
+
+        .ico-dot {
+            height: 1.2em;
+            vertical-align: -0.25em;
         }
 
         .ico-book {
@@ -4839,20 +4849,20 @@
                 <div class="about-image" aria-hidden="true"><img src="about/about-photo.webp" alt="" loading="lazy" decoding="async"></div>
                 <div class="about-content">
                     <h2 class="serif">right now, i&rsquo;m...</h2>
-                    <p>A <b>Computer Engineering</b> senior, minoring in <b>Innovation & Entrepreneurship</b>, and concentrating in <b>Technology Innovation</b> and <b>Machine Learning</b>.</p>
-                    <p>I’ve worked across <b>product management, design, and engineering</b> at companies like Capital One, Popple, ReCo Digital, and Enlaye. And I’ve conducted <b>research</b> in labs including BU WISE Circuits Lab, Multimedia Communications Lab, and BU Robotics Lab, and with Prof. Brian Kulis.</p>
+                    <p>A <b>Computer Engineering</b> senior, minoring in <b>Innovation & Entrepreneurship</b>, and concentrating in <b>Technology Innovation</b> and <b><span class="ico-pair">Machine Learning&nbsp;<img class="ico ico-img" src="about/icons/robot.webp" width="73" height="120" alt="" aria-hidden="true"></span></b>.</p>
+                    <p>I’ve worked across <b>product management, design, and <span class="ico-pair">engineering&nbsp;<img class="ico ico-img" src="about/icons/computer.webp" width="178" height="120" alt="" aria-hidden="true"></span></b> at companies like Capital One, Popple, ReCo Digital, and Enlaye. And I’ve conducted <b><span class="ico-pair">research&nbsp;<img class="ico ico-img" src="about/icons/microscope.webp" width="65" height="120" alt="" aria-hidden="true"></span></b> in labs including BU WISE Circuits Lab, Multimedia Communications Lab, and BU Robotics Lab, and with Prof. Brian Kulis.</p>
                     <p>I’m most passionate about <b>human-computer interaction, autonomous systems, and machine learning</b>. And I’m a big fan of the intersection of things: where <b>technology, <span class="ico-pair">psychology&nbsp;<img class="ico ico-img" src="about/icons/brain.webp" width="139" height="120" alt="" aria-hidden="true"></span>, and design</b> meet.</p>
-                    <p>My top values are <b>empathy, authenticity, and growth</b>. I grew up in <span class="ico-pair">Beijing&nbsp;<img class="ico ico-img" src="about/icons/beijing.webp" width="130" height="120" alt="" aria-hidden="true"></span> and <span class="ico-pair">NYC&nbsp;<img class="ico ico-img" src="about/icons/nyc.webp" width="55" height="120" alt="" aria-hidden="true"></span>, and have also lived in Boston, <span class="ico-pair">Sydney&nbsp;<img class="ico ico-img" src="about/icons/sydney.webp" width="191" height="120" alt="" aria-hidden="true"></span>, and DC.</p>
+                    <p>My top values are <b>empathy, authenticity, and growth</b>. I grew up in <span class="ico-pair">Beijing&nbsp;<img class="ico ico-img" src="about/icons/beijing.webp" width="130" height="120" alt="" aria-hidden="true"></span> and <span class="ico-pair">NYC&nbsp;<img class="ico ico-img" src="about/icons/nyc.webp" width="55" height="120" alt="" aria-hidden="true"></span>, and have also lived in <span class="ico-pair">Boston&nbsp;<img class="ico ico-img" src="about/icons/boston.webp" width="139" height="120" alt="" aria-hidden="true"></span>, <span class="ico-pair">Sydney&nbsp;<img class="ico ico-img" src="about/icons/sydney.webp" width="191" height="120" alt="" aria-hidden="true"></span>, and <span class="ico-pair">DC&nbsp;<img class="ico ico-img" src="about/icons/dc.webp" width="160" height="120" alt="" aria-hidden="true"></span>.</p>
                 </div>
             </div>
 
-            <div class="about-grid">
+            <div class="about-grid about-grid--flip">
                 <div class="about-content">
                     <h2 class="serif">if i&rsquo;m not working, i&rsquo;m...</h2>
                     <p>Probably trying a new restaurant, playing <span class="ico-pair">drums&nbsp;<img class="ico ico-img" src="about/icons/drum.webp" width="115" height="120" alt="" aria-hidden="true"></span>, hanging out with friends, snowboarding, or on a gloriously epic adventure!</p>
                     <p><em>full time thinker, part time foodie, professional hobbyist.</em><br><strong>hobbied:</strong> metalworking, <span class="ico-pair">skydiving&nbsp;<img class="ico ico-img" src="about/icons/skydive.webp" width="135" height="120" alt="" aria-hidden="true"></span>, horseback riding, music production, boxing.<br><strong>hobbying:</strong> <span class="ico-pair">acting&nbsp;<img class="ico ico-img" src="about/icons/clapper.webp" width="118" height="120" alt="" aria-hidden="true"></span> (find me on two film sets + talk to me about my theory of why preparing for a role feels like the design process).<br><strong>to hobby:</strong> bungee <span class="ico-pair">jumping&nbsp;<span class="ico" aria-hidden="true">🫣</span></span>.</p>
-                    <p><strong>Currently pondering</strong> the paradox of hedonism, Holly Li’s yellow socks, hedgehog’s <span class="ico-pair">dilemma&nbsp;<img class="ico ico-img" src="about/icons/hedgehog.webp" width="165" height="120" alt="" aria-hidden="true"></span>, philosophy of love, <span class="ico-pair"><a href="https://www.goodreads.com/en/book/show/18693884-how-not-to-be-wrong" target="_blank" rel="noopener">more pie than plate</a>&nbsp;<img class="ico ico-img ico-book" src="about/icons/book.webp" width="78" height="120" alt="" aria-hidden="true"></span>, and what <a href="https://www.paulgraham.com/taste.html" target="_blank" rel="noopener">good taste</a> really is.</p>
-                    <p><strong>Ask me</strong> why I changed my mind about motivation and discipline (overrated), why meditation is for everyone even if and especially if you’re opposed, or why Harry Potter’s success can be (at least in part) attributed to how it permeates the human emotional hyperplane.</p>
+                    <p><strong>Currently pondering</strong> the paradox of hedonism, Holly Li’s yellow <span class="ico-pair">socks&nbsp;<img class="ico ico-img" src="about/icons/socks.webp" width="124" height="120" alt="" aria-hidden="true"></span>, hedgehog’s <span class="ico-pair">dilemma&nbsp;<img class="ico ico-img" src="about/icons/hedgehog.webp" width="165" height="120" alt="" aria-hidden="true"></span>, philosophy of love, <span class="ico-pair"><a href="https://www.goodreads.com/en/book/show/18693884-how-not-to-be-wrong" target="_blank" rel="noopener">more pie than plate</a>&nbsp;<img class="ico ico-img ico-book" src="about/icons/book.webp" width="78" height="120" alt="" aria-hidden="true"></span>, and what <a href="https://www.paulgraham.com/taste.html" target="_blank" rel="noopener">good taste</a> really is.</p>
+                    <p><strong>Ask me</strong> why I changed my mind about motivation and discipline (overrated), why <span class="ico-pair">meditation&nbsp;<img class="ico ico-img ico-dot" src="about/icons/headspace.webp" width="120" height="120" alt="" aria-hidden="true"></span> is for everyone even if and especially if you’re opposed, or why Harry Potter’s success can be (at least in part) attributed to how it permeates the human emotional hyperplane.</p>
                     <p><strong>Dealbreakers?</strong> Don’t hate me if I cannot watch anything in the background. I need to see every scene, hear every line, and sometimes reenact the dialogue.</p>
                     <p><strong>Fun fact:</strong> I’m ranked #3 on <a href="https://beliapp.com/" target="_blank" rel="noopener">Beli</a> at Boston <span class="ico-pair">University&nbsp;<span class="ico" aria-hidden="true">😮</span></span></p>
                 </div>
