@@ -7870,23 +7870,33 @@
             });
         })();
 
-        // About arrow: draws itself the first time it scrolls into view
+        // About arrow: draws only after the visitor scrolls themselves, once it sits in the middle of the screen
         (function() {
             const arrow = document.querySelector('.about-arrow');
-            if (!arrow) return;
-            if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+            const page = document.getElementById('about');
+            if (!arrow || !page) return;
+            if (reducedMotion.matches) {
                 arrow.classList.add('is-drawn');
                 return;
             }
-            const io = new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        arrow.classList.add('is-drawn');
-                        io.disconnect();
-                    }
-                });
-            }, { threshold: 0.5, rootMargin: '0px 0px -30% 0px' });
-            io.observe(arrow);
+            // the page switch scrolls to the top on its own, so only count scrolling the visitor does
+            let userScrolled = false;
+            const markUser = () => { if (page.classList.contains('active')) userScrolled = true; };
+            ['wheel', 'touchmove', 'mousedown'].forEach(t => window.addEventListener(t, markUser, { passive: true }));
+            window.addEventListener('keydown', e => {
+                if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', 'End', 'Home'].includes(e.code)) markUser();
+            });
+            function check() {
+                if (!userScrolled || !page.classList.contains('active')) return;
+                const r = arrow.getBoundingClientRect();
+                if (r.height && r.top < window.innerHeight * 0.6 && r.bottom > window.innerHeight * 0.15) {
+                    arrow.classList.add('is-drawn');
+                    window.removeEventListener('scroll', check);
+                }
+            }
+            window.addEventListener('scroll', check, { passive: true });
+            new MutationObserver(() => { if (!page.classList.contains('active')) userScrolled = false; })
+                .observe(page, { attributes: true, attributeFilter: ['class'] });
         })();
 
         // About headline: types itself out the first time the About page opens
