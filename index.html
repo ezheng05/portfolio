@@ -740,6 +740,12 @@
             grid-template-columns: 3fr 2fr;
         }
 
+        @media (max-width: 1024px) {
+            .about-grid.about-grid--flip {
+                grid-template-columns: 1fr;
+            }
+        }
+
         .about-image {
             width: 100%;
             max-width: 360px;
@@ -4923,7 +4929,7 @@
                         <div class="carousel-slide" data-index="2"><img src="about/web/camel.jpg" alt="" loading="lazy" decoding="async"></div>
                         <div class="carousel-slide" data-index="3"><img src="about/web/construction.jpg" alt="" loading="lazy" decoding="async"></div>
                         <div class="carousel-slide" data-index="4"><img src="about/web/drum.jpg" alt="" loading="lazy" decoding="async"></div>
-                        <div class="carousel-slide" data-index="5"><video src="about/web/drumming.mp4" poster="about/web/drumming.jpg" controls playsinline preload="none"></video></div>
+                        <div class="carousel-slide" data-index="5"><img src="about/web/onset.jpg" alt="" loading="lazy" decoding="async"></div>
                         <div class="carousel-slide" data-index="6"><video src="about/web/guitar.mp4" poster="about/web/guitar.jpg" controls playsinline preload="none"></video></div>
                         <div class="carousel-slide" data-index="7"><img src="about/web/hike.jpg" alt="" loading="lazy" decoding="async"></div>
                         <div class="carousel-slide" data-index="8"><img src="about/web/hike-2.jpg" alt="" loading="lazy" decoding="async"></div>
@@ -4933,7 +4939,7 @@
                         <div class="carousel-slide" data-index="12"><img src="about/web/skydive.jpg" alt="" loading="lazy" decoding="async"></div>
                         <div class="carousel-slide" data-index="13"><video src="about/web/sled.mp4" poster="about/web/sled.jpg" controls muted playsinline preload="none" data-no-sound></video></div>
                         <div class="carousel-slide" data-index="14"><video src="about/web/snowboarding.mp4" poster="about/web/snowboarding.jpg" controls playsinline preload="none"></video></div>
-                        <div class="carousel-slide" data-index="15"><img src="about/web/sunset.jpg" alt="" loading="lazy" decoding="async"></div>
+                        <div class="carousel-slide" data-index="15"><img src="about/web/xinjiang.jpg" alt="" loading="lazy" decoding="async"></div>
                         <div class="carousel-slide" data-index="16"><img src="about/web/tennis.jpg" alt="" loading="lazy" decoding="async"></div>
                         <div class="carousel-slide" data-index="17"><img src="about/web/surfing.jpg" alt="" loading="lazy" decoding="async"></div>
                     </div>
@@ -4944,7 +4950,7 @@
                         <button type="button" class="carousel-thumb" data-index="2" aria-label="View 3"><img src="about/thumbs/camel.jpg" alt="" loading="lazy" decoding="async"></button>
                         <button type="button" class="carousel-thumb" data-index="3" aria-label="View 4"><img src="about/thumbs/construction.jpg" alt="" loading="lazy" decoding="async"></button>
                         <button type="button" class="carousel-thumb" data-index="4" aria-label="View 5"><img src="about/thumbs/drum.jpg" alt="" loading="lazy" decoding="async"></button>
-                        <button type="button" class="carousel-thumb" data-index="5" aria-label="View 6"><img src="about/thumbs/drumming.jpg" alt="" loading="lazy" decoding="async"></button>
+                        <button type="button" class="carousel-thumb" data-index="5" aria-label="View 6"><img src="about/thumbs/onset.jpg" alt="" loading="lazy" decoding="async"></button>
                         <button type="button" class="carousel-thumb" data-index="6" aria-label="View 7"><img src="about/thumbs/guitar.jpg" alt="" loading="lazy" decoding="async"></button>
                         <button type="button" class="carousel-thumb" data-index="7" aria-label="View 8"><img src="about/thumbs/hike.jpg" alt="" loading="lazy" decoding="async"></button>
                         <button type="button" class="carousel-thumb" data-index="8" aria-label="View 9"><img src="about/thumbs/hike-2.jpg" alt="" loading="lazy" decoding="async"></button>
@@ -4954,7 +4960,7 @@
                         <button type="button" class="carousel-thumb" data-index="12" aria-label="View 13"><img src="about/thumbs/skydive.jpg" alt="" loading="lazy" decoding="async"></button>
                         <button type="button" class="carousel-thumb" data-index="13" aria-label="View 14"><img src="about/thumbs/sled.jpg" alt="" loading="lazy" decoding="async"></button>
                         <button type="button" class="carousel-thumb" data-index="14" aria-label="View 15"><img src="about/thumbs/snowboarding.jpg" alt="" loading="lazy" decoding="async"></button>
-                        <button type="button" class="carousel-thumb" data-index="15" aria-label="View 16"><img src="about/thumbs/sunset.jpg" alt="" loading="lazy" decoding="async"></button>
+                        <button type="button" class="carousel-thumb" data-index="15" aria-label="View 16"><img src="about/thumbs/xinjiang.jpg" alt="" loading="lazy" decoding="async"></button>
                         <button type="button" class="carousel-thumb" data-index="16" aria-label="View 17"><img src="about/thumbs/tennis.jpg" alt="" loading="lazy" decoding="async"></button>
                         <button type="button" class="carousel-thumb" data-index="17" aria-label="View 18"><img src="about/thumbs/surfing.jpg" alt="" loading="lazy" decoding="async"></button>
                     </div>
@@ -7533,9 +7539,9 @@
             const nextBtn = carousel.querySelector('.carousel-nav.next');
             const captions = [
                 'ATV in Iceland!', 'beli 😎', 'camels in AUS!', 'community service in the BVI',
-                'performing drums', 'more drums!', 'guitar', 'hiking Huangshan', 'exploring Costa Rica',
+                'performing drums', 'me on set', 'guitar', 'hiking Huangshan', 'exploring Costa Rica',
                 'organizing Hult Prize', 'pickleball', 'scuba', 'skydiving!', 'reindeer sleds in Finland',
-                'snowboarding', 'Bali sunrise', 'tennis', 'first time surfing in Aruba'
+                'snowboarding', 'found the cutest flower in xinjiang', 'tennis', 'first time surfing in Aruba'
             ];
             let current = 0;
 
@@ -7570,9 +7576,9 @@
             const GRID_DIR = 'about/grid/';
             const SIZES = {
                 atv: [720, 960], beli: [960, 848], camel: [720, 960], construction: [720, 960],
-                drum: [960, 491], drumming: [540, 960], guitar: [224, 128], 'hike-2': [443, 960],
+                drum: [960, 491], onset: [960, 540], guitar: [224, 128], 'hike-2': [443, 960],
                 hike: [720, 960], hult: [960, 593], pickleball: [960, 640], scuba: [960, 720],
-                skydive: [960, 540], sled: [540, 960], snowboarding: [540, 960], sunset: [719, 960],
+                skydive: [960, 540], sled: [540, 960], snowboarding: [540, 960], xinjiang: [960, 640],
                 surfing: [960, 960], tennis: [544, 960]
             };
             const baseName = (path) => path.split('/').pop().replace(/\.\w+$/, '');
