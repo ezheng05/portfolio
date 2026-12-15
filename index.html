@@ -680,6 +680,52 @@
             margin-top: 3.5rem;
         }
 
+        /* hand-drawn arrow that leads the eye from "right now" down to "if i'm not working" */
+        .about-arrow {
+            max-width: 1400px;
+            margin: -3rem auto -3.5rem;
+            pointer-events: none;
+        }
+
+        .about-arrow svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        .about-arrow path {
+            stroke: var(--accent);
+            stroke-width: 2.4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .about-arrow .aa-line {
+            stroke-dasharray: 1;
+            stroke-dashoffset: 1;
+            transition: stroke-dashoffset 1.6s cubic-bezier(0.55, 0.1, 0.3, 1);
+        }
+
+        .about-arrow .aa-head {
+            opacity: 0;
+            transition: opacity 0.3s ease 1.45s;
+        }
+
+        .about-arrow.is-drawn .aa-line {
+            stroke-dashoffset: 0;
+        }
+
+        .about-arrow.is-drawn .aa-head {
+            opacity: 1;
+        }
+
+        @media (max-width: 1024px) {
+            .about-arrow {
+                display: none;
+            }
+        }
+
         .about-grid {
             display: grid;
             grid-template-columns: 2fr 3fr;
@@ -4851,6 +4897,13 @@
                 </div>
             </div>
 
+            <div class="about-arrow" aria-hidden="true">
+                <svg viewBox="0 0 1100 190" fill="none">
+                    <path class="aa-line" pathLength="1" d="M 735 6 C 740 55, 700 92, 655 88 C 610 84, 600 40, 640 34 C 690 27, 700 95, 610 128 C 470 178, 280 112, 190 184"/>
+                    <path class="aa-head" d="M 207 180 L 190 184 L 195 167"/>
+                </svg>
+            </div>
+
             <div class="about-grid about-grid--flip">
                 <div class="about-content">
                     <h2 class="serif">if i&rsquo;m not working, i&rsquo;m...</h2>
@@ -7815,6 +7868,25 @@
             box.addEventListener('click', (e) => {
                 if (e.target === box) box.close();
             });
+        })();
+
+        // About arrow: draws itself the first time it scrolls into view
+        (function() {
+            const arrow = document.querySelector('.about-arrow');
+            if (!arrow) return;
+            if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+                arrow.classList.add('is-drawn');
+                return;
+            }
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        arrow.classList.add('is-drawn');
+                        io.disconnect();
+                    }
+                });
+            }, { threshold: 0.5, rootMargin: '0px 0px -30% 0px' });
+            io.observe(arrow);
         })();
 
         // About headline: types itself out the first time the About page opens
