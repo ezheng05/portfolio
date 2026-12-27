@@ -1290,6 +1290,7 @@
         .project-card[data-project="artscape"] { background-image: url('artscape/card.jpg'); }
         .project-card[data-project="lovable"] { background-image: url('lovable/card.jpg'); }
         .project-card[data-project="flamefreeze"] { background-image: url('flamefreeze/card.jpg'); }
+        .project-card[data-project="tabsplit"] { background-image: url('tabsplit/card.jpg'); }
 
         .project-card[data-project="enlaye"],
         .project-card[data-project="popple"],
@@ -1297,7 +1298,8 @@
         .project-card[data-project="reco"],
         .project-card[data-project="artscape"],
         .project-card[data-project="lovable"],
-        .project-card[data-project="flamefreeze"] {
+        .project-card[data-project="flamefreeze"],
+        .project-card[data-project="tabsplit"] {
             background-size: cover;
             background-position: center top;
             background-repeat: no-repeat;
@@ -1878,6 +1880,12 @@
             display: block;
             background: var(--bg-secondary);
         }
+
+        /* tabsplit: screens follow the site theme */
+        #project-tabsplit .vs-zoom { border-radius: 14px; background: transparent; }
+        #project-tabsplit .vs-zoom img.cs-dark { display: none; }
+        [data-theme="dark"] #project-tabsplit .vs-zoom img.cs-light { display: none; }
+        [data-theme="dark"] #project-tabsplit .vs-zoom img.cs-dark { display: block; }
 
         /* lovable: no tile chrome, same cell size per row, each screen shown in full */
         #project-lovable .project-gallery {
@@ -2992,6 +3000,7 @@
         [data-theme="dark"] .project-card[data-project="artscape"] { background-image: url('artscape/card-dark.jpg'); }
         [data-theme="dark"] .project-card[data-project="lovable"] { background-image: url('lovable/card-dark.jpg'); }
         [data-theme="dark"] .project-card[data-project="flamefreeze"] { background-image: url('flamefreeze/card-dark.jpg'); }
+        [data-theme="dark"] .project-card[data-project="tabsplit"] { background-image: url('tabsplit/card-dark.jpg'); }
         [data-theme="dark"] .project-card[data-project="marl"] { background-image: url('marl/card-dark.svg'); }
         [data-theme="dark"] .project-card[data-project="neuro"] { background-image: url('neurobionics/card-dark.svg'); }
         [data-theme="dark"] .project-card[data-project="carla"] { background-image: url('carla/card-dark.svg'); }
@@ -3016,7 +3025,8 @@
             .project-card[data-project="reco"],
             .project-card[data-project="artscape"],
             .project-card[data-project="lovable"],
-            .project-card[data-project="flamefreeze"] {
+            .project-card[data-project="flamefreeze"],
+            .project-card[data-project="tabsplit"] {
                 background-size: 100% auto;
                 background-color: var(--bg-secondary);
             }
@@ -5183,6 +5193,13 @@
                         <p>Front-end design &amp; development · Website · 2nd of 30+ teams</p>
                     </div>
                 </div>
+                <div class="project-card" data-project="tabsplit" tabindex="0" role="button">
+                    <div class="project-info">
+                        <div class="project-number">09</div>
+                        <h3>Tabsplit trip cost splitter</h3>
+                        <p>Product design &amp; full-stack development · Mobile web app</p>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -6261,6 +6278,77 @@
                 </section>
             </div>
             <dialog class="vs-lightbox" id="ff-lightbox" aria-label="Enlarged image">
+                <button type="button" class="vs-lightbox-close" aria-label="Close">&times;</button>
+                <img alt="">
+            </dialog>
+        </section>
+
+        <section id="project-tabsplit" class="page project-detail">
+            <div class="project-page vs ff">
+                <a href="#design" class="project-back" data-page="design">&larr; Back to featured work</a>
+                <h1 class="serif">Tabsplit</h1>
+                <p class="project-meta">Personal project · Solo · About a day</p>
+                <dl class="project-glance">
+                    <div><dt>Duration</dt><dd>About a day</dd></div>
+                    <div><dt>Tools</dt><dd><ul class="glance-tools"><li>Next.js</li><li>TypeScript</li><li>Tailwind</li><li>Supabase</li><li>Gemini API</li><li>AI coding tools</li></ul></dd></div>
+                </dl>
+                <p class="vs-lede">A web app for splitting trip costs with friends. I put it together in about a day while abroad with no data, in the gaps when I had wifi.</p>
+                <figure class="ff-hero">
+                    <img class="cs-light" src="tabsplit/hero.jpg" width="1800" height="800" alt="Four Tabsplit screens: starting a trip, a friend picking their name, the balances on a receipt, and a scanned restaurant bill split by item" decoding="async">
+                    <img class="cs-dark" src="tabsplit/hero-dark.jpg" width="1800" height="800" alt="" decoding="async">
+                    <figcaption>Starting a trip, a friend opening the link, the balances and a scanned bill. The trip and names are made up.</figcaption>
+                </figure>
+
+                <dl class="vs-facts vs-facts--3">
+                    <div><dt>Role</dt><dd>Solo: design and build, front end and back end</dd></div>
+                    <div><dt>Time</dt><dd>About a day, abroad, between wifi</dd></div>
+                    <div><dt>Built</dt><dd>A working web app that runs in any phone browser</dd></div>
+                </dl>
+
+                <div class="vs-toc" role="navigation" aria-label="On this page">
+                    <div class="vs-toc-group">
+                        <a href="#ts-link" data-cs-jump><span>01</span> The link</a>
+                        <a href="#ts-receipt" data-cs-jump><span>02</span> The receipt</a>
+                    </div>
+                </div>
+
+                <section class="vs-section" id="ts-link" aria-labelledby="ts-link-h">
+                    <p class="vs-kicker">01 · The link</p>
+                    <h2 class="serif vs-h2" id="ts-link-h">No accounts, just a link.</h2>
+                    <p class="project-description">Nobody wants to download an app or make an account to split a dinner. So there’s neither. You start a trip, send the link, and anyone who has it can add costs.</p>
+                    <div class="vs-screen">
+                        <div class="vs-screen-img"><button type="button" class="vs-zoom" aria-label="Enlarge: Starting a trip"><img class="cs-light" src="tabsplit/create.webp" width="780" height="1688" alt="Home screen with a trip name, a default currency and four people added" loading="lazy" decoding="async"><img class="cs-dark" src="tabsplit/create-dark.webp" width="780" height="1688" alt="Home screen with a trip name, a default currency and four people added" loading="lazy" decoding="async"></button></div>
+                        <div class="vs-screen-text"><p class="vs-label">01 · Start</p><h3 class="serif">One screen to start.</h3><p>Name the trip, add who’s going, and you get a link to send.</p></div>
+                    </div>
+                    <div class="vs-screen">
+                        <div class="vs-screen-img"><button type="button" class="vs-zoom" aria-label="Enlarge: Opening the link"><img class="cs-light" src="tabsplit/friend.webp" width="780" height="1688" alt="A friend opening the trip link and being asked which one are you, with a name for each person" loading="lazy" decoding="async"><img class="cs-dark" src="tabsplit/friend-dark.webp" width="780" height="1688" alt="A friend opening the trip link and being asked which one are you, with a name for each person" loading="lazy" decoding="async"></button></div>
+                        <div class="vs-screen-text"><p class="vs-label">02 · Joining</p><h3 class="serif">Which one are you?</h3><p>With no login, the app still needs to know whose phone it’s on. So the first time you open the link, you tap your name. After that every number is yours: what you owe or what you get back. You can also just look.</p></div>
+                    </div>
+                    <p class="project-description" style="margin-top: 1.5rem">The tradeoff is that anyone with the link can change the trip. For a group of friends, I was fine with that.</p>
+                </section>
+
+                <section class="vs-section" id="ts-receipt" aria-labelledby="ts-receipt-h">
+                    <p class="vs-kicker">02 · The receipt</p>
+                    <h2 class="serif vs-h2" id="ts-receipt-h">The whole trip on one receipt.</h2>
+                    <div class="vs-screen">
+                        <div class="vs-screen-img"><button type="button" class="vs-zoom" aria-label="Enlarge: Balances"><img class="cs-light" src="tabsplit/trip.webp" width="780" height="1688" alt="Trip screen: a receipt showing you get back $277.47, each person’s balance, and a settle up list of who pays whom" loading="lazy" decoding="async"><img class="cs-dark" src="tabsplit/trip-dark.webp" width="780" height="1688" alt="Trip screen: a receipt showing you get back $277.47, each person’s balance, and a settle up list of who pays whom" loading="lazy" decoding="async"></button></div>
+                        <div class="vs-screen-text"><p class="vs-label">01 · Balances</p><h3 class="serif">Your number first.</h3><p>Balances sit on a receipt, torn edge included. The one number you care about gets the highlighter, and Settle up below says who pays whom.</p></div>
+                    </div>
+                    <div class="vs-screen">
+                        <div class="vs-screen-img"><button type="button" class="vs-zoom" aria-label="Enlarge: Costs and people"><img class="cs-light" src="tabsplit/list.webp" width="780" height="1070" alt="The list of costs, each with a small doodle, and the people on the trip, each with a face" loading="lazy" decoding="async"><img class="cs-dark" src="tabsplit/list-dark.webp" width="780" height="1070" alt="The list of costs, each with a small doodle, and the people on the trip, each with a face" loading="lazy" decoding="async"></button></div>
+                        <div class="vs-screen-text"><p class="vs-label">02 · Faces</p><h3 class="serif">Faces instead of initials.</h3><p>Everyone gets a little face, so you can read a split at a glance. Each cost gets a doodle guessed from its name: Airbnb gets a bed, Corner Bistro gets a bowl.</p></div>
+                    </div>
+                    <p class="vs-label cs-more-label">More screens</p>
+                    <div class="cs-more">
+                        <button type="button" class="vs-zoom" aria-label="Enlarge: Adding a cost"><img class="cs-light" src="tabsplit/sheet-even.webp" width="780" height="1688" alt="Adding a cost split evenly between four people" loading="lazy" decoding="async"><img class="cs-dark" src="tabsplit/sheet-even-dark.webp" width="780" height="1688" alt="Adding a cost split evenly between four people" loading="lazy" decoding="async"></button>
+                        <button type="button" class="vs-zoom" aria-label="Enlarge: A cost in euros"><img class="cs-light" src="tabsplit/sheet-fx.webp" width="780" height="1688" alt="A cost typed in euros and converted to dollars" loading="lazy" decoding="async"><img class="cs-dark" src="tabsplit/sheet-fx-dark.webp" width="780" height="1688" alt="A cost typed in euros and converted to dollars" loading="lazy" decoding="async"></button>
+                        <button type="button" class="vs-zoom" aria-label="Enlarge: Currency picker"><img class="cs-light" src="tabsplit/currency-picker.webp" width="780" height="1688" alt="Currency picker with the most used currencies first" loading="lazy" decoding="async"><img class="cs-dark" src="tabsplit/currency-picker-dark.webp" width="780" height="1688" alt="Currency picker with the most used currencies first" loading="lazy" decoding="async"></button>
+                        <button type="button" class="vs-zoom" aria-label="Enlarge: A scanned receipt"><img class="cs-light" src="tabsplit/scan-unassigned.webp" width="780" height="1688" alt="A scanned receipt with its items filled in, waiting for people" loading="lazy" decoding="async"><img class="cs-dark" src="tabsplit/scan-unassigned-dark.webp" width="780" height="1688" alt="A scanned receipt with its items filled in, waiting for people" loading="lazy" decoding="async"></button>
+                        <button type="button" class="vs-zoom" aria-label="Enlarge: Who had what"><img class="cs-light" src="tabsplit/scan-assigned.webp" width="780" height="1688" alt="The scanned receipt with each item assigned to who had it" loading="lazy" decoding="async"><img class="cs-dark" src="tabsplit/scan-assigned-dark.webp" width="780" height="1688" alt="The scanned receipt with each item assigned to who had it" loading="lazy" decoding="async"></button>
+                    </div>
+                </section>
+            </div>
+            <dialog class="vs-lightbox" id="ts-lightbox" aria-label="Enlarged image">
                 <button type="button" class="vs-lightbox-close" aria-label="Close">&times;</button>
                 <img alt="">
             </dialog>
@@ -7393,7 +7481,7 @@
         }
 
         const hash = window.location.hash.slice(1);
-        const validPages = ['home', 'about', 'design', 'research', 'resume', 'project-vitasalus', 'project-capitalone', 'project-enlaye', 'project-popple', 'project-reco', 'project-artscape', 'project-lovable', 'project-flamefreeze', 'project-haptic', 'project-neuro', 'project-marl', 'project-carla', 'project-amyloid', 'project-watchdog', 'project-ccl'];
+        const validPages = ['home', 'about', 'design', 'research', 'resume', 'project-vitasalus', 'project-capitalone', 'project-enlaye', 'project-popple', 'project-reco', 'project-artscape', 'project-lovable', 'project-flamefreeze', 'project-tabsplit', 'project-haptic', 'project-neuro', 'project-marl', 'project-carla', 'project-amyloid', 'project-watchdog', 'project-ccl'];
         // the air quality web app moved from the design page into its research page
         const pageAliases = { 'project-streamlit': 'project-ccl' };
         if (validPages.includes(hash)) {
@@ -7972,6 +8060,24 @@
         (function() {
             const box = document.getElementById('lv-lightbox');
             if (!box || typeof box.showModal !== 'function') return;
+            box.querySelector('.vs-lightbox-close').addEventListener('click', () => box.close());
+            box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+        })();
+
+        // Tabsplit page: image lightbox, using whichever theme's screen is showing
+        (function() {
+            const page = document.getElementById('project-tabsplit');
+            const box = document.getElementById('ts-lightbox');
+            const boxImg = box?.querySelector('img');
+            if (!page || !box || typeof box.showModal !== 'function') return;
+            page.querySelectorAll('.vs-zoom').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const img = [...btn.querySelectorAll('img')].find(i => i.offsetParent !== null) || btn.querySelector('img');
+                    boxImg.src = img.currentSrc || img.src;
+                    boxImg.alt = img.alt;
+                    box.showModal();
+                });
+            });
             box.querySelector('.vs-lightbox-close').addEventListener('click', () => box.close());
             box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
         })();
